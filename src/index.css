@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Rajdhani", sans-serif;
+  --font-mono: "Share Tech Mono", monospace;
+
+  --color-bg: #0A0A0B;
+  --color-surface: #121214;
+  --color-surface2: #1A1A1E;
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-text: #F1F1F1;
+  --color-muted: #88888E;
+  --color-accent: #00E5FF;
+  --color-accent-glow: rgba(0, 229, 255, 0.2);
+
+  --color-fogo: #FF4D4D;
+  --color-terra: #8B4513;
+  --color-tawr-gold: #FFD700;
+  --color-pendente: var(--color-tawr-gold);
+  --color-agua: #00E5FF;
+  --color-ar: #FFFFFF;
+
+  --color-topo: #FF6B6B;
+  --color-selva: #4ADE80;
+  --color-meio: #FACC15;
+  --color-atirador: #60A5FA;
+  --color-suporte: #C084FC;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap');
+
+:root {
+  --bg: #0A0A0B;
+  --surface: #121214;
+  --surface2: #1A1A1E;
+  --border: rgba(255, 255, 255, 0.08);
+  --text: #F1F1F1;
+  --muted: #88888E;
+  --accent: #00E5FF;
+  --accent-glow: rgba(0, 229, 255, 0.2);
+  --tawr-gold: #FFD700;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Technical Grid Background */
+.bg-grid {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-image: 
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 50px 50px;
+  pointer-events: none;
+}
+
+.bg-glow {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% -20%, var(--accent-glow) 0%, transparent 70%);
+}
+
+/* Modern Technical Components */
+.tech-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tech-card::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: 10px;
+  height: 10px;
+  border-top: 2px solid var(--accent);
+  border-left: 2px solid var(--accent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.tech-card:hover::before {
+  opacity: 1;
+}
+
+.tech-button {
+  @apply px-4 py-2 font-display font-bold uppercase tracking-widest text-xs transition-all duration-200 relative overflow-hidden;
+  background: transparent;
+  border: 1px solid var(--border);
+}
+
+.tech-button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  text-shadow: 0 0 8px var(--accent-glow);
+}
+
+.tech-button-primary {
+  @apply bg-accent text-bg border-accent;
+}
+
+.tech-button-primary:hover {
+  @apply brightness-110 text-bg;
+  box-shadow: 0 0 15px var(--accent-glow);
+}
+
+/* Visible Structure */
+.grid-line-v {
+  width: 1px;
+  background: var(--border);
+  height: 100%;
+}
+
+.grid-line-h {
+  height: 1px;
+  background: var(--border);
+  width: 100%;
+}
+
+.dot-fogo { background-color: var(--color-fogo); }
+.dot-terra { background-color: var(--color-terra); }
+.dot-agua { background-color: var(--color-agua); }
+.dot-ar { background-color: var(--color-ar); }
+
+.tier-badge {
+  @apply px-2 py-0.5 rounded text-[0.65rem] font-bold uppercase border;
+}
+.tier-fogo { @apply bg-fogo/10 text-fogo border-fogo/30; }
+.tier-terra { @apply bg-terra/10 text-terra border-terra/30; }
+.tier-agua { @apply bg-agua/10 text-agua border-agua/30; }
+.tier-ar { @apply bg-ar/10 text-ar border-ar/30; }
+
+.rota-badge {
+  @apply px-2 py-0.5 rounded text-[0.65rem] font-bold uppercase border;
+}
+.rota-topo { @apply bg-topo/10 text-topo border-topo/30; }
+.rota-selva { @apply bg-selva/10 text-selva border-selva/30; }
+.rota-meio { @apply bg-meio/10 text-meio border-meio/30; }
+.rota-atirador { @apply bg-atirador/10 text-atirador border-atirador/30; }
+.rota-suporte { @apply bg-suporte/10 text-suporte border-suporte/30; }
+
+.status-badge {
+  @apply px-2 py-0.5 rounded text-[0.65rem] font-bold uppercase border;
+}
+.status-pending { @apply bg-tawr-gold/10 text-tawr-gold border-tawr-gold/30; }
+.status-approved { @apply bg-agua/10 text-agua border-agua/30; }
+.status-sorted { @apply bg-ar/10 text-ar border-ar/30; }
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: 10px;
+}
+
+.tawr-history-bg {
+  background-image: linear-gradient(to right, rgba(18, 18, 20, 0.9) 30%, rgba(18, 18, 20, 0.7)), url('https://kstvsikhjmnsjzktmuut.supabase.co/storage/v1/object/public/eagle/tawrz.png');
+  background-size: contain;
+  background-position: right center;
+  background-repeat: no-repeat;
+}
