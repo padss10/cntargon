@@ -49,8 +49,22 @@ export default function App() {
   const [championSearch, setChampionSearch] = useState('');
   const [adminSearch, setAdminSearch] = useState('');
   
-  const [calendarEvents, setCalendarEvents] = useState<TournamentEvent[]>([]);
-  const [partners, setPartners] = useState<Partner[]>([]);
+  const [calendarEvents, setCalendarEvents] = useState<TournamentEvent[]>(() => [
+    { id: '1', date: '13 Mar', name: 'Open Series', org: 'Riot Games', type: 'Comunidade', status: 'in progress', color: 'border-agua/30 text-agua' },
+    { id: '2', date: '09 Mar', name: 'CNWR', org: 'THC', type: 'Qualificatório', status: 'in progress', color: 'border-fogo/30 text-fogo' },
+    { id: '3', date: '10 Jun', is_previsao: true, name: 'TAWR Acesso', org: 'CN TAWR', type: 'Academia', status: 'upcoming', color: 'border-tawr-gold/30 text-tawr-gold' },
+    { id: '4', date: '23 Jul', is_previsao: true, name: 'TAWRJ', org: 'CN TAWR', type: 'Presencial', status: 'upcoming', color: 'border-atirador/30 text-atirador' },
+    { id: '5', date: '20 Set', is_previsao: true, name: 'TAWR VII', org: 'CN TAWR', type: 'LAS', status: 'upcoming', color: 'border-suporte/30 text-suporte' },
+    { id: '6', date: '28 Nov', name: 'TAWR Stars', org: 'CN TAWR', type: 'Festivo', status: 'upcoming', color: 'border-selva/30 text-selva' },
+  ]);
+  const [partners, setPartners] = useState<Partner[]>(() => [
+    { id: '1', name: 'CN Targon', url: 'http://instagram.com/custanada.gaming', destaque: true, logo_url: 'https://api.dicebear.com/7.x/initials/svg?seed=CN%20Targon&backgroundColor=c0a080' },
+    { id: '2', name: 'Goatz', url: 'https://www.instagram.com/goatz_wr/', destaque: false, logo_url: 'https://api.dicebear.com/7.x/initials/svg?seed=Goatz&backgroundColor=c0a080' },
+    { id: '3', name: 'To Careca de Saber', url: 'http://instagram.com/tocarecadesaberoficial', destaque: false, logo_url: 'https://api.dicebear.com/7.x/initials/svg?seed=To%20Careca&backgroundColor=c0a080' },
+    { id: '4', name: 'Wolfoxy', url: 'http://Instagram.com/wolfoxyplay', destaque: true, logo_url: 'https://api.dicebear.com/7.x/initials/svg?seed=Wolfoxy&backgroundColor=c0a080' },
+    { id: '5', name: 'Golden Pizza Marica', url: 'https://www.instagram.com/goldenpizzasmarica/', destaque: false, logo_url: 'https://api.dicebear.com/7.x/initials/svg?seed=Golden%20Pizza&backgroundColor=c0a080' },
+    { id: '6', name: 'Valhalla Team', url: 'https://www.instagram.com/valhallateambr/', destaque: false, logo_url: 'https://api.dicebear.com/7.x/initials/svg?seed=Valhalla&backgroundColor=c0a080' },
+  ]);
 
   const [editingEvent, setEditingEvent] = useState<TournamentEvent | null>(null);
   const [isEventFormOpen, setIsEventFormOpen] = useState(false);
@@ -505,8 +519,8 @@ export default function App() {
       <div className="bg-glow"></div>
 
       {!isSupabaseConfigured && (
-        <div className="fixed top-0 left-0 w-full bg-fogo/20 border-b border-fogo/30 py-2 px-4 z-[100] text-center text-[0.65rem] font-mono uppercase tracking-widest text-fogo backdrop-blur-md">
-          ⚠️ Supabase não configurado. Algumas funcionalidades podem estar indisponíveis. Configure as chaves no painel de segredos.
+        <div className="fixed top-0 left-0 w-full bg-fogo/20 border-b border-fogo/30 py-2 px-4 z-[100] text-center text-[0.6rem] font-mono uppercase tracking-widest text-fogo backdrop-blur-md">
+          ⚠️ Supabase não configurado. Adicione <span className="text-white font-bold">VITE_SUPABASE_URL</span> e <span className="text-white font-bold">VITE_SUPABASE_ANON_KEY</span> em Configurações (Settings) &gt; Secrets no AI Studio ou no Painel do Netlify.
         </div>
       )}
 
